@@ -1,6 +1,6 @@
 # Serilog.Sinks.SentrySDK
 
-A Serilog sink for Sentry that simplifies error and log management in your applications. It builds on the Sentry .NET SDK and official Serilog integration.
+A Serilog sink for Sentry that simplifies error and log management in your applications. It builds on the Sentry .NET SDK.
 
 Based on [serilog-contrib/serilog-sinks-sentry](https://github.com/serilog-contrib/serilog-sinks-sentry)
 
@@ -53,7 +53,7 @@ Install-Package Serilog.Sinks.SentrySDK.AspNetCore
 
 Alternate ids (single TFM per package): **Serilog.Sinks.SentrySDK.6**, **Serilog.Sinks.SentrySDK.10**, and matching **AspNetCore** ids — see [Available packages](#available-packages).
 
-This stack references the **Sentry** NuGet package (**6.3.2**), the same major line as [Sentry for .NET](https://docs.sentry.io/platforms/dotnet/). For DSN, `SendDefaultPii`, and debug options, see the [Quick Start](https://docs.sentry.io/platforms/dotnet/). Initialize **as early as possible** so startup failures are reported. This sink calls [`SentrySdk.Init`](https://docs.sentry.io/platforms/dotnet/configuration/options/) when you configure `WriteTo.Sentry` with a DSN; avoid a second `SentrySdk.Init` in the same process unless you deliberately use one initialization path.
+This stack references the **Sentry** NuGet package (**6.4.1**), the same major line as [Sentry for .NET](https://docs.sentry.io/platforms/dotnet/). For DSN, `SendDefaultPii`, and debug options, see the [Quick Start](https://docs.sentry.io/platforms/dotnet/). Initialize **as early as possible** so startup failures are reported. This sink calls [`SentrySdk.Init`](https://docs.sentry.io/platforms/dotnet/configuration/options/) when you configure `WriteTo.Sentry` with a DSN; avoid a second `SentrySdk.Init` in the same process unless you deliberately use one initialization path.
 
 Set a valid Sentry **DSN** in `appsettings.json` or in code. Without a DSN, the sink throws when the DSN argument is empty. [Demos](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/tree/main/demos) show JSON and programmatic configuration.
 
@@ -112,6 +112,10 @@ Use **`SetBeforeSend`** / **`SetBeforeSendTransaction`** on [`SentryOptions`](ht
 Install **Serilog.Sinks.SentrySDK.AspNetCore**, then extend the logger:
 
 ```csharp
+using Serilog;
+using Serilog.Sinks.SentrySDK;
+using Serilog.Sinks.SentrySDK.AspNetCore;
+
 var log = new LoggerConfiguration()
     .WriteTo.Sentry("YOUR_SENTRY_DSN")
     .Enrich.FromLogContext()
@@ -130,7 +134,7 @@ Full snippets, including older `Startup.cs` examples, are in the repository [REA
 
 ## Sentry SDK options vs this sink
 
-This package aligns with Sentry .NET **6.3.2**. The repository README maps **`SentryOptions`** properties and methods to **`WriteTo.Sentry`** parameters (large tables): [Sentry SDK](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/main/README.md#sentry-sdk) and [Mapping to WriteTo.Sentry](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/main/README.md#mapping-to-writetosentry).
+This package aligns with Sentry .NET **6.4.1**. The repository README maps **`SentryOptions`** properties and methods to **`WriteTo.Sentry`** parameters (large tables): [Sentry SDK](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/main/README.md#sentry-sdk) and [Mapping to WriteTo.Sentry](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/main/README.md#mapping-to-writetosentry).
 
 Further reading: [Data Management](https://docs.sentry.io/platforms/dotnet/data-management/), [Structured logs](https://docs.sentry.io/platforms/dotnet/), [Migration guide](https://docs.sentry.io/platforms/dotnet/migration/).
 

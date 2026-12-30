@@ -58,15 +58,19 @@
 
   <ItemGroup>
     <PackageReference Include="Sentry" Version="6.4.1" />
-    <PackageReference Include="Sentry.Serilog" Version="6.4.1" />
     <PackageReference Include="Serilog" Version="4.3.1" />
     <PackageReference Include="Serilog.Exceptions" Version="8.4.0" />
     <PackageReference Include="Serilog.Settings.Configuration" Version="10.0.0" />
     <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
-    <PackageReference Include="Serilog.Sinks.Sentry" Version="2.4.3" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.402" PrivateAssets="All" />
+  </ItemGroup>
+
+  <!-- Sentry and Serilog.Settings.Configuration ask for System.Text.Json 10.0.0 on net6.0, which has
+       known vulnerabilities (GHSA-jhxf-6qff-p2jg, GHSA-mr7c-36pq-2g89). net10.0 gets it from the framework. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net6.0'">
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
 </Project>

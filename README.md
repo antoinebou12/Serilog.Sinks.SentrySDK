@@ -54,7 +54,7 @@ dotnet add package Serilog.Sinks.SentrySDK
 Install-Package Serilog.Sinks.SentrySDK
 ```
 
-This package references the **Sentry** NuGet package (**6.3.2**), the same major line as the [Sentry for .NET](https://docs.sentry.io/platforms/dotnet/) documentation. For generic SDK setup (DSN, `SendDefaultPii`, debug), see the official [Quick Start](https://docs.sentry.io/platforms/dotnet/). Initialize the SDK **as early as possible** so startup failures are reported. This sink calls [`SentrySdk.Init`](https://docs.sentry.io/platforms/dotnet/configuration/options/) internally when you configure `WriteTo.Sentry` with a DSN; avoid calling `SentrySdk.Init` again for the same process unless you coordinate a single initialization path.
+This package references the **Sentry** NuGet package (**6.4.1**), the same major line as the [Sentry for .NET](https://docs.sentry.io/platforms/dotnet/) documentation. For generic SDK setup (DSN, `SendDefaultPii`, debug), see the official [Quick Start](https://docs.sentry.io/platforms/dotnet/). Initialize the SDK **as early as possible** so startup failures are reported. This sink calls [`SentrySdk.Init`](https://docs.sentry.io/platforms/dotnet/configuration/options/) internally when you configure `WriteTo.Sentry` with a DSN; avoid calling `SentrySdk.Init` again for the same process unless you coordinate a single initialization path.
 
 ## Demos
 
@@ -165,18 +165,36 @@ You can also configure Serilog using a JSON configuration. Here's a sample:
 }
 ```
 
+Or configure it in code, with only a DSN:
+
 ```csharp
+using Serilog;
+using Serilog.Sinks.SentrySDK;
+
+var log = new LoggerConfiguration()
+    .WriteTo.Sentry("YOUR_SENTRY_DSN")
+    .CreateLogger();
+```
+
+If your project also installs `Sentry.Serilog` or `Serilog.Sinks.Sentry`, those libraries have their own `WriteTo.Sentry` method and the compiler cannot choose (error CS0121). Remove the one you do not use, or name an argument that only this sink has, for example `enableTracing: true`.
+
+To read the JSON above:
+
+```csharp
+using Microsoft.Extensions.Configuration;
+using Serilog;
+
 var configuration = new ConfigurationBuilder()
     .SetBasePath(Directory.GetCurrentDirectory())
     .AddJsonFile("appsettings.json")
     .Build();
 
-    var log = new LoggerConfiguration()
-              .ReadFrom.Configuration(configuration)
-              .Enrich.FromLogContext()
-              .CreateLogger();
+var log = new LoggerConfiguration()
+    .ReadFrom.Configuration(configuration)
+    .Enrich.FromLogContext()
+    .CreateLogger();
 
-// By default, only messages with level errors and higher are captured
+// By default, messages of level Information and higher are captured (see restrictedToMinimumLevel)
 log.Error("This error goes to Sentry.");
 ```
 
@@ -206,8 +224,12 @@ Install-Package Serilog.Sinks.SentrySDK.AspNetCore
 Then, update your logger configuration to include a custom `HttpContextDestructingPolicy`:
 
 ```csharp
+using Serilog;
+using Serilog.Sinks.SentrySDK;
+using Serilog.Sinks.SentrySDK.AspNetCore;
+
 var log = new LoggerConfiguration()
-    .WriteTo.Sentry("Sentry DSN")
+    .WriteTo.Sentry("YOUR_SENTRY_DSN")
     .Enrich.FromLogContext()
 
     // Add this two lines to the logger configuration
@@ -234,7 +256,7 @@ With these steps, your logs will include detailed information about the HTTP con
 
 ## Sentry SDK
 
-Reference for the Sentry .NET SDK [`SentryOptions`](https://docs.sentry.io/platforms/dotnet/configuration/options/) (this package references Sentry **6.3.2**). The **This sink** column describes how each member relates to `WriteTo.Sentry` in this library.
+Reference for the Sentry .NET SDK [`SentryOptions`](https://docs.sentry.io/platforms/dotnet/configuration/options/) (this package references Sentry **6.4.1**). The **This sink** column describes how each member relates to `WriteTo.Sentry` in this library.
 
 ### Properties
 
@@ -292,7 +314,7 @@ These parameters are part of the Serilog configuration API but are not direct `S
 | `configureSentryOptions` | Optional `Action<SentryOptions>` for init-time flags (for example structured logs or metrics). |
 | `beforeSend` | Optional `Func<SentryEvent, SentryHint, SentryEvent?>` chained after internal `EventId` handling. |
 
-### Further reading (Sentry .NET **6.3.2**)
+### Further reading (Sentry .NET **6.4.1**)
 
 - [Data Management](https://docs.sentry.io/platforms/dotnet/data-management/) — overview of collection, scrubbing, and debug symbols.
 - [Metrics](https://docs.sentry.io/platforms/dotnet/) (product docs: **Metrics**, beta) — `SentrySdk.Metrics` (SDK **≥ 6.1**); options such as **`EnableMetrics`** and **`SetBeforeSendMetric`** are set on `SentryOptions` at init.
