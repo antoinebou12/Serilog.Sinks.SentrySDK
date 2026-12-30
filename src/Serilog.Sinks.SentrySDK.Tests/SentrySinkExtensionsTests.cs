@@ -21,5 +21,19 @@ namespace Serilog.Sinks.SentrySDK.Tests
 
             Assert.True(configureCalled);
         }
+
+        /// <summary>
+        /// The short form shown in the README. It stops compiling (CS0121) if the package depends again on
+        /// another library that adds a <c>WriteTo.Sentry(string, ...)</c> method.
+        /// </summary>
+        [Fact]
+        public void Sentry_Extension_AcceptsOnlyADsn()
+        {
+            using var logger = new LoggerConfiguration()
+                .WriteTo.Sentry("https://key@localhost/1")
+                .CreateLogger();
+
+            Assert.True(logger.IsEnabled(Serilog.Events.LogEventLevel.Error));
+        }
     }
 }

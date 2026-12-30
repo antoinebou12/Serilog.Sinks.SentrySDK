@@ -1,6 +1,6 @@
 # Serilog.Sinks.SentrySDK (.NET 10 package line)
 
-A Serilog sink for Sentry that simplifies error and log management. It builds on the Sentry .NET SDK and official Serilog integration.
+A Serilog sink for Sentry that simplifies error and log management. It builds on the Sentry .NET SDK.
 
 Based on [serilog-contrib/serilog-sinks-sentry](https://github.com/serilog-contrib/serilog-sinks-sentry)
 
@@ -29,7 +29,7 @@ Install-Package Serilog.Sinks.SentrySDK.10
 Install-Package Serilog.Sinks.SentrySDK.AspNetCore.10
 ```
 
-This stack references **Sentry** (**6.3.2**). See the [Sentry .NET Quick Start](https://docs.sentry.io/platforms/dotnet/). This sink calls [`SentrySdk.Init`](https://docs.sentry.io/platforms/dotnet/configuration/options/) when you configure `WriteTo.Sentry` with a DSN; avoid duplicate in-process initialization.
+This stack references **Sentry** (**6.4.1**). See the [Sentry .NET Quick Start](https://docs.sentry.io/platforms/dotnet/). This sink calls [`SentrySdk.Init`](https://docs.sentry.io/platforms/dotnet/configuration/options/) when you configure `WriteTo.Sentry` with a DSN; avoid duplicate in-process initialization.
 
 ## Getting started
 
@@ -78,6 +78,10 @@ Use the sink’s optional **`beforeSend`** for event filtering and **`configureS
 With **Serilog.Sinks.SentrySDK.AspNetCore.10**:
 
 ```csharp
+using Serilog;
+using Serilog.Sinks.SentrySDK;
+using Serilog.Sinks.SentrySDK.AspNetCore;
+
 var log = new LoggerConfiguration()
     .WriteTo.Sentry("YOUR_SENTRY_DSN")
     .Enrich.FromLogContext()
