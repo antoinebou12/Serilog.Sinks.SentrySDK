@@ -37,7 +37,7 @@ NuGet.org listings: [CI](.github/workflows/CI.yml) and [`pack.ps1`](pack.ps1) pr
 
 **Releases:** [GitHub Releases](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/releases) (changelog and `.nupkg` assets attached to published releases).
 
-**Release 1.0.7.2** (see `VersionPrefix` in the `.csproj` files): the two main package ids ship **both** `net6.0` and `net10.0` (`lib/net6.0/`, `lib/net10.0/`); the **`.6`** ids ship **net6.0 only**; the **`.10`** ids ship **net10.0 only**. Use a matching GitHub release tag such as **`v1.0.7.2`**.
+**Release 1.0.7.3** (see `VersionPrefix` in the `.csproj` files): the two main package ids ship **both** `net6.0` and `net10.0` (`lib/net6.0/`, `lib/net10.0/`); the **`.6`** ids ship **net6.0 only**; the **`.10`** ids ship **net10.0 only**. Use a matching GitHub release tag such as **`v1.0.7.3`**.
 
 **Publishing to [nuget.org](https://www.nuget.org/)** happens automatically when you **[publish a GitHub Release](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/releases/new)**: [.NET Core CI](.github/workflows/CI.yml) packs **all six** packages (main, **`.6`**, and **`.10`**), then pushes them with `NUGET_API_KEY`. A manual [workflow_dispatch](https://docs.github.com/en/actions/using-workflows/manually-running-a-workflow) on that same workflow only builds and uploads CI artifacts; it does **not** push to NuGet.
 
@@ -141,7 +141,7 @@ You can also configure Serilog using a JSON configuration. Here's a sample:
           "diagnosticLevel": "Error",
           "environment": "Development",
           "operationName": "SentryConsole",
-          "release": "1.0.7.2",
+          "release": "1.0.7.3",
           "serverName": "SentryConsole",
           "distribution": "SentryConsole",
           "tags": "SentryConsole=SentryConsole",

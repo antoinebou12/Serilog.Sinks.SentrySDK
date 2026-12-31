@@ -15,7 +15,7 @@ Package ids **Serilog.Sinks.SentrySDK.10** and **Serilog.Sinks.SentrySDK.AspNetC
 
 For **net6.0 and net10.0** in one package, use [**Serilog.Sinks.SentrySDK**](https://www.nuget.org/packages/Serilog.Sinks.SentrySDK) and [**Serilog.Sinks.SentrySDK.AspNetCore**](https://www.nuget.org/packages/Serilog.Sinks.SentrySDK.AspNetCore). For **net6.0-only** ids, use **Serilog.Sinks.SentrySDK.6** / **Serilog.Sinks.SentrySDK.AspNetCore.6**.
 
-Release **1.0.7.2** on NuGet aligns with GitHub tags such as **`v1.0.7.2`**. [GitHub Releases](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/releases) carry the changelog.
+Release **1.0.7.3** on NuGet aligns with GitHub tags such as **`v1.0.7.3`**. [GitHub Releases](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/releases) carry the changelog.
 
 ## Installation
 
@@ -46,7 +46,7 @@ Minimal JSON configuration (replace `YOUR_SENTRY_DSN`):
         "Args": {
           "dsn": "YOUR_SENTRY_DSN",
           "environment": "Development",
-          "release": "1.0.7.2"
+          "release": "1.0.7.3"
         }
       }
     ],
