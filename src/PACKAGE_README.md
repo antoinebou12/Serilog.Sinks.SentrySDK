@@ -18,7 +18,7 @@ Based on [serilog-contrib/serilog-sinks-sentry](https://github.com/serilog-contr
 
 ## Available packages
 
-Release **1.0.7.2** on NuGet aligns with GitHub tags such as **`v1.0.7.2`**. [GitHub Releases](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/releases) carry the changelog and attached `.nupkg` assets.
+Release **1.0.7.3** on NuGet aligns with GitHub tags such as **`v1.0.7.3`**. [GitHub Releases](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/releases) carry the changelog and attached `.nupkg` assets.
 
 | Package | When to use |
 | --- | --- |
@@ -73,7 +73,7 @@ Add the sink so logs are sent to Sentry. You can use **Serilog.Settings.Configur
           "dsn": "YOUR_SENTRY_DSN",
           "sendDefaultPii": true,
           "environment": "Development",
-          "release": "1.0.7.2",
+          "release": "1.0.7.3",
           "attachStacktrace": true,
           "tracesSampleRate": 1.0
         }
